@@ -19,3 +19,7 @@ class ProductManager:
         """Calculate total value of all products"""
         total = sum(p.price * p.quantity for p in self.products)
         return total
+    
+    def remove_product(self, name):
+        """Remove a product by name"""
+        self.products = [p for p in self.products if p.name != name]
